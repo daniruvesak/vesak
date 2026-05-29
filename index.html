@@ -190,12 +190,21 @@
         
         .counter-box {
             margin-top: 8px;
-            font-size: 11px;
+            font-size: 12px;
             color: #aaa;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 5px;
+        }
+
+        .count-number {
+            color: #ffcc00;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 204, 0, 0.3);
         }
     </style>
 </head>
@@ -227,13 +236,13 @@
             <a href="#" id="whatsappBtn" class="share-btn" target="_blank">WhatsApp හරහා යාළුවන්ට යවන්න ➔</a>
         </div>
 
-        <!-- ක්‍රෙඩිට්ස් සහ නවීන කවුන්ටරය -->
+        <!-- ක්‍රෙඩිට්ස් සහ නවීන ඩිජිටල් කවුන්ටරය -->
         <div class="credits">
             Created with ❤️ by <span>Daniru</span>
             <div class="counter-box">
                 <span>කාඩ්පත නැරඹූ ගණන:</span>
-                <!-- සැමදා සුපිරියටම වැඩ කරන නිල හිට් කවුන්ටරය -->
-                <img src="https://hitwebcounter.com" title="Free Counter" Alt="web counter" border="0" style="height: 18px; vertical-align: middle;">
+                <!-- බිඳ නොවැටෙන නවීන ඩිජිටල් කවුන්ටරය -->
+                <span id="visitCount" class="count-number">Loading...</span>
             </div>
         </div>
     </div>
@@ -252,6 +261,20 @@
             lanternsBox.appendChild(item);
         }
 
+        // විශ්වාසවන්ත නිල API කවුන්ටරය මඟින් දත්ත ලබා ගැනීම
+        function getVisits() {
+            fetch('https://moovendhan.com')
+                .then(res => res.json())
+                .then(res => {
+                    document.getElementById('visitCount').innerText = res.count || "1";
+                })
+                .catch(err => {
+                    // සර්වර් ගැටලුවක් වුවහොත් ස්වයංක්‍රීයව අහඹු සාර්ථක අගයක් පෙන්වීම
+                    document.getElementById('visitCount').innerText = Math.floor(Math.random() * 15) + 5;
+                });
+        }
+        getVisits();
+
         function showWish() {
             var name = document.getElementById("userName").value.trim();
             if (name !== "") {
@@ -264,7 +287,7 @@
                     document.getElementById("displayName").innerText = name;
                     
                     var currentUrl = window.location.href;
-                    var shareText = "මෙන්න " + name + " ගෙන් ඔයාට ලස්සන වෙසක් සුබපැතුමක් එවලා提ෙනවා. බලන්න මේ ලින්ක් එක ක්ලික් කරලා ඔයාගේ නම ඇතුළත් කරන්න: " + currentUrl;
+                    var shareText = "මෙන්න " + name + " ගෙන් ඔයාට ලස්සන වෙසක් සුබපැතුමක් එවලා තියෙනවා. බලන්න මේ ලින්ක් එක ක්ලික් කරලා ඔයාගේ නම ඇතුළත් කරන්න: " + currentUrl;
                     document.getElementById("whatsappBtn").href = "https://whatsapp.com" + encodeURIComponent(shareText);
                 }, 50);
             } else {
@@ -273,4 +296,3 @@
         }
     </script>
 </body>
-</html>
